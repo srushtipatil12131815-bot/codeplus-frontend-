@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePulse - Problem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #9b30ff);
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .navbar button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+
+        .navbar button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* MAIN LAYOUT */
+        .problem-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            height: calc(100vh - 70px);
+        }
+
+        /* LEFT - PROBLEM DESCRIPTION */
+        .problem-panel {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .problem-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .Easy   { background: #00b85620; color: #00ff88; border: 1px solid #00ff88; }
+        .Medium { background: #ffa50020; color: #ffaa00; border: 1px solid #ffaa00; }
+        .Hard   { background: #ff000020; color: #ff6666; border: 1px solid #ff6666; }
+
+        .topic-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.2);
+            margin-left: 8px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .example-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 13px;
+            font-family: monospace;
+            line-height: 1.8;
+        }
+
+        /* RIGHT - CODE EDITOR */
+        .editor-panel {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-header {
+            background: rgba(0,0,0,0.3);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .language-select {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .language-select option {
+            background: #6a0dad;
+            color: white;
+        }
+
+        #monaco-editor {
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .editor-footer {
+            background: rgba(0,0,0,0.3);
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-run {
+            background: #00b856;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-run:hover { background: #009944; }
+
+        .btn-submit {
+            background: #7b2ff7;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover { background: #6a0dad; }
+
+        .output-box {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 13px;
+            min-height: 60px;
+            color: #00ff88;
+            white-space: pre-wrap;
+        }
+
+        .output-box.error { color: #ff6666; }
+
+        .verdict {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 8px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .verdict.accepted { background: #00b85630; color: #00ff88; display: block; }
+        .verdict.wrong    { background: #ff000030; color: #ff6666; display: block; }
+
+        /* LOADING */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            💜 CodePulse
+        </div>
+        <div>
+            <button onclick="goBack()">← Back to Problems</button>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="problem-container">
+
+        <!-- LEFT: PROBLEM DESCRIPTION -->
+        <div class="problem-panel" id="problemPanel">
+            <div class="loading">Loading problem...</div>
+        </div>
+
+        <!-- RIGHT: CODE EDITOR -->
+        <div class="editor-panel">
+
+            <div class="editor-header">
+                <span style="font-weight:600;">Code Editor</span>
+                <select class="language-select" id="languageSelect" onchange="changeLanguage()">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                </select>
+            </div>
+
+            <div id="monaco-editor"></div>
+
+            <div class="editor-footer">
+                <div class="output-box" id="outputBox">// Output will appear here...</div>
+                <div class="verdict" id="verdict"></div>
+                <button class="btn-run" onclick="runCode()">▶ Run Code</button>
+                <button class="btn-submit" onclick="submitCode()">Submit Solution</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Monaco Editor CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+    <script src="problem.js"></script>
+
+</body>
+</html>

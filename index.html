@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePulse</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="center">
+
+        <div class="login-card">
+
+            <h1>CodePulse</h1>
+            <p>Track Your Coding Journey</p>
+
+            <!-- TABS -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showTab('login')">Login</button>
+                <button class="tab-btn" onclick="showTab('register')">Register</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginForm">
+                <input type="email" id="email" placeholder="Enter Email">
+                <input type="password" id="password" placeholder="Enter Password">
+                <button onclick="login()">Login</button>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="registerForm" style="display:none;">
+                <input type="email" id="regEmail" placeholder="Enter Email">
+                <input type="password" id="regPassword" placeholder="Enter Password">
+                <input type="password" id="regConfirmPassword" placeholder="Confirm Password">
+                <button onclick="register()">Register</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div id="appContainer" style="display:none;">
+
+        <!-- HEADER -->
+        <header class="navbar">
+
+            <div class="logo">
+                💜 CodePulse
+            </div>
+
+            <div class="search-container">
+
+                <select id="topicFilter">
+                    <option value="">All Topics</option>
+                    <option value="Array">Array</option>
+                    <option value="Linked List">Linked List</option>
+                    <option value="Tree">Tree</option>
+                    <option value="Graph">Graph</option>
+                    <option value="BST">BST</option>
+                    <option value="Heap">Heap</option>
+                    <option value="Stack">Stack</option>
+                    <option value="Queue">Queue</option>
+                    <option value="Dynamic Programming">Dynamic Programming</option>
+                    <option value="Binary Search">Binary Search</option>
+                    <option value="String">String</option>
+                </select>
+
+                <input type="text" id="searchInput" placeholder="Search Problem">
+
+                <button onclick="searchProblem()">Search</button>
+
+            </div>
+
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact Us</a>
+                <button onclick="logout()">Logout</button>
+            </nav>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard">
+
+            <!-- LEFT PANEL -->
+            <div class="left-panel">
+
+                <div class="card">
+                    <h2 id="welcome">Welcome User</h2>
+                </div>
+
+                <div class="card">
+                    <h3>🔥 Daily Streak</h3>
+                    <div class="streak-box">
+                        <span id="streak">0</span> Days
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Difficulty Progress</h3>
+                    <div class="circle-container">
+                        <div class="progress-item">
+                            <div class="circle" id="easyCircle">0%</div>
+                            <p>Easy</p>
+                        </div>
+                        <div class="progress-item">
+                            <div class="circle" id="mediumCircle">0%</div>
+                            <p>Medium</p>
+                        </div>
+                        <div class="progress-item">
+                            <div class="circle" id="hardCircle">0%</div>
+                            <p>Hard</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Total Problems</h3>
+                    <div class="total-box">
+                        <span id="total">0</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+
+                <!-- STATS -->
+                <div class="stats-grid">
+                    <div class="card">
+                        <h3>Weak Topic</h3>
+                        <p id="weak">N/A</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Solved</h3>
+                        <p id="totalSolved">0</p>
+                    </div>
+                </div>
+
+                <!-- ADD PROBLEM -->
+                <div class="card">
+                    <h2>Add Problem</h2>
+                    <input type="text" id="title" placeholder="Problem Title">
+                    <select id="difficulty">
+                        <option value="">Select Difficulty</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                    <input type="text" id="topic" placeholder="Topic">
+                    <button onclick="addProblem()">Add Problem</button>
+                </div>
+
+                <!-- PROBLEM LIST -->
+                <div class="card">
+                    <h2>Problem List</h2>
+                    <ul id="list"></ul>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div>
+                <h3>CodePulse</h3>
+                <p>Your Personal Coding Progress Tracker</p>
+            </div>
+            <div>© 2025 CodePulse. All Rights Reserved.</div>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
